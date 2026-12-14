@@ -9,10 +9,10 @@ export default function EquipmentLibrary() {
   const [q, setQ] = useState('')
 
   const list = useMemo(() => {
-    const base = cat === 'all' ? equipment : byCategory(cat)
-    const s = q.trim()
-    if (!s) return base
-    return base.filter(e => (e.ar + ' ' + e.en + ' ' + e.desc).toLowerCase().includes(s.toLowerCase()))
+    const s = q.trim().toLowerCase()
+    // a typed search looks across the whole library, not just the open category
+    if (s) return equipment.filter(e => (e.ar + ' ' + e.en + ' ' + e.desc + ' ' + e.usage).toLowerCase().includes(s))
+    return cat === 'all' ? equipment : byCategory(cat)
   }, [cat, q])
 
   return (
@@ -31,7 +31,7 @@ export default function EquipmentLibrary() {
           placeholder="ابحث باسم الأداة… (مثال: مجهر / beaker)"
           style={{ flex: '1 1 220px', padding: '10px 14px', borderRadius: 12, border: '1px solid var(--line)', fontFamily: 'inherit', fontSize: '.9rem' }}
         />
-        <span className="pill grey">النتائج: <span className="num">{list.length}</span></span>
+        <span className="pill grey">النتائج: <span className="num">{list.length}</span>{q.trim() ? ' (في كل الأقسام)' : ''}</span>
       </div>
 
       <div className="cat-tabs" style={{ marginTop: 14 }}>

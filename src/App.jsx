@@ -29,7 +29,10 @@ export default function App() {
   if (route.page === 'home') page = <Home />
   else if (route.page === 'equipment') page = <EquipmentLibrary />
   else if (route.page === 'experiments') page = <ExperimentList />
-  else if (route.page === 'grade') page = <ExperimentList gradeFilter={Number(route.parts[0]) === 2 ? 2 : 1} />
+  else if (route.page === 'grade') {
+    const g = Number(route.parts[0]) === 2 ? 2 : 1
+    page = <ExperimentList key={'grade-' + g} gradeFilter={g} />
+  }
   else if (route.page === 'experiment') {
     const exp = experimentsById[route.parts[0]]
     page = exp ? <ExperimentRunner exp={exp} key={exp.id} /> : <NotFound />
